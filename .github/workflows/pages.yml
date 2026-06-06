@@ -47,7 +47,8 @@ jobs:
       - name: Install Trunk
         run: |
           if ! command -v trunk >/dev/null 2>&1; then
-            cargo install trunk --version "$TRUNK_VERSION" --locked
+            curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+            cargo binstall trunk --version "$TRUNK_VERSION" --no-confirm
           fi
 
       - name: Build
