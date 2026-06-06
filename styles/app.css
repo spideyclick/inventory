@@ -1,0 +1,134 @@
+:root {
+  --app-bg: #f6f8f7;
+  --app-ink: #20302f;
+  --app-muted: #687a78;
+  --app-accent: #256c67;
+  --app-accent-strong: #174d49;
+  --app-line: #dce5e2;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--app-bg);
+  color: var(--app-ink);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  border-bottom: 1px solid var(--app-line);
+  background: #ffffff;
+}
+
+.brand-mark {
+  align-items: center;
+  background: var(--app-accent);
+  border-radius: 6px;
+  color: #ffffff;
+  display: inline-flex;
+  font-weight: 700;
+  height: 2.25rem;
+  justify-content: center;
+  width: 2.25rem;
+}
+
+.workspace-strip {
+  border-bottom: 1px solid var(--app-line);
+  background: #eef5f3;
+}
+
+.main-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  padding: 1rem;
+}
+
+.side-panel {
+  align-self: start;
+  background: #ffffff;
+  border: 1px solid var(--app-line);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.content-panel {
+  min-width: 0;
+}
+
+.metric-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.metric {
+  background: #ffffff;
+  border: 1px solid var(--app-line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.metric .value {
+  color: var(--app-accent-strong);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.table-card,
+.form-card {
+  background: #ffffff;
+  border: 1px solid var(--app-line);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.nav-button {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.is-active-soft {
+  background: #dcefeb;
+  color: var(--app-accent-strong);
+}
+
+.offline-pill {
+  border: 1px solid var(--app-line);
+  border-radius: 999px;
+  color: var(--app-muted);
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+}
+
+.quantity {
+  font-variant-numeric: tabular-nums;
+  min-width: 3rem;
+  text-align: right;
+}
+
+.empty-state {
+  border: 1px dashed var(--app-line);
+  border-radius: 8px;
+  color: var(--app-muted);
+  padding: 2rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+  }
+}
