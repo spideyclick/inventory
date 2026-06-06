@@ -30,3 +30,11 @@ The app reads these compile-time environment variables:
 - `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET`
 
 For GitHub Pages, set them in your build environment before running `trunk build --release --public-url /inventory/`.
+
+## GitHub Pages Deployment
+
+The workflow in [.github/workflows/pages.yml](./.github/workflows/pages.yml) builds `dist` and deploys it with GitHub Pages.
+
+1. Set **Pages -> Build and deployment -> Source** to **GitHub Actions**.
+2. Add repository secrets for `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+3. Add `https://[your-username].github.io/inventory/` to the Supabase auth redirect URLs.
