@@ -788,10 +788,7 @@ fn WorkspaceInviteForm(
         spawn_local(async move {
             match supabase::create_invite(&current_session, &workspace_id, invite_role).await {
                 Ok(invite) => {
-                    let origin = web_sys::window()
-                        .and_then(|window| window.location().origin().ok())
-                        .unwrap_or_default();
-                    let invite_link = format!("{origin}/invite/{}", invite.token);
+                    let invite_link = format!("{}invite/{}", config::app_base_url(), invite.token);
                     set_link.set(invite_link);
                     set_status.set("Invite link created.".to_string());
                 }

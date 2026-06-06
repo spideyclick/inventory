@@ -22,3 +22,19 @@ pub fn redirect_url() -> String {
         })
         .unwrap_or_else(|| "/".to_string())
 }
+
+pub fn app_base_url() -> String {
+    web_sys::window()
+        .and_then(|window| window.document())
+        .and_then(|document| document.base_uri().ok().flatten())
+        .map(ensure_trailing_slash)
+        .unwrap_or_else(redirect_url)
+}
+
+fn ensure_trailing_slash(value: String) -> String {
+    if value.ends_with('/') {
+        value
+    } else {
+        format!("{value}/")
+    }
+}
